@@ -1,53 +1,45 @@
-# EDF-ESC
+# EDF ESC
 
-Open hardware and firmware for a compact 98 mm × 58 mm, four-layer board with
-two independent 6S sensorless BLDC/EDF controller channels.
+Dual EDF electronic speed controller.
 
-> **Engineering prototype — do not fabricate or connect a battery.** The CAD
-> currently contains documented placement placeholders, open nets, and DRC
-> violations. It is not a validated 150 A design. See
-> [`docs/cad-status.md`](docs/cad-status.md) for the exact blockers.
+## Focus board
 
-## Design targets
+| board | file | status |
+|---|---|---|
+| edf-esc | `boards/edf-esc/hardware/edf-esc.kicad_pcb` | focus (existing path) |
 
-- two electrically independent power paths; no shared 300 A PCB segment;
-- 18 × SFS06R025GF per channel, three devices per switch;
-- DRV8300D gate driver and PY32F030K28U6TR controller per channel;
-- high-side copper-shunt/INA190A3 current sensing with four-wire calibration;
-- sensorless six-step control with PWM throttle and shared SPI/separate CS;
-- shared 12 V gate supply, 5 V/8 A characterization-target BEC, and 3.3 V logic;
-- JLCPCB/LCSC-first sourcing with Mouser alternatives and top-side assembly;
-- top-side CNC copper reinforcement for every high-current path.
+Only the board(s) in the table above are current. Every other `*.kicad_pcb` in this
+repository has been moved to [deprecated/](deprecated/) with a note naming what replaced
+it; those files are retained for provenance and must not be fabricated.
 
-## What works today
+## What "current" means here
 
-The calculation engine, BOM/pin-mux contracts, host protocol, commutation table,
-startup/control state machine, zero-cross detector, protection model, and both
-channel configuration contracts are covered by native tests. KiCad 7.0.11
-parses the generated review CAD and exports plots.
+Each focus directory contains the whole fabrication set, not just the layout:
 
-```sh
-python3 -m venv .venv
-.venv/bin/pip install -e '.[test]'
-make test
-.venv/bin/python -m edf_esc.cad
+- `<board>.kicad_pcb` and `<board>.kicad_pro` - the design of record and the design rules
+- `drc_<board>.json` - full `kicad-cli pcb drc` output for that exact pair
+- `GATE*.json` - the gate summary: unconnected count, violations by type, shorts,
+  crossings, layer count, finish, drill census
+- `fab/` - Gerbers, Excellon drill file, `.gbrjob` job file
+- `pos_kicad.csv`, `PCBWay_BOM.csv`, `PCBWay_CPL.csv` - assembly position and parts data
+- `PCBA_NOTES.md`, `README.md` - what is fabricated and what is still open
+
+## Known defect that blocks ordering
+
+Every board here carries pads that belong to **no net at all** - the pad has no `(net ...)`
+clause in the file rather than a net of zero. A pad outside every net is invisible to
+connectivity checking, so a board can report zero unconnected items while carrying parts
+wired to nothing. The affected references are listed in `PLACEHOLDERS.md` in each focus
+directory. Resolving them needs the schematic owner and is the main reason these boards are
+not yet orderable.
+
+## Reproducing a DRC run
+
+```
+"C:\Program Files\KiCad\9.0\bin\kicad-cli.exe" pcb drc \
+  --format json --severity-all --output drc.json boards/<name>/<board>.kicad_pcb
 ```
 
-## Repository map
-
-- `hardware/` — deterministic KiCad review project and design-rule contracts
-- `firmware/` — tested portable control core and PY32 pin/configuration contract
-- `host/` — SPI framing reference
-- `bom/` — primary and alternate sourcing tables
-- `calculations/` — gate, MOSFET, shunt, copper, and BEC estimates
-- `docs/` — architecture, protocol, safety status, and source ledger
-
-The progression to powered testing is intentionally gated: inspection, gate-only
-testing, current-limited low-voltage switching, 3S motor testing, restricted 6S,
-then thermal/electrical characterization. A numerical current ceiling is not a
-continuous-current rating.
-
-## License
-
-MIT. See [`LICENSE`](LICENSE). Component datasheets and vendor SDK files are not
-redistributed unless their licenses permit it.
+`kicad-cli` pairs a board with its project file **by stem**, so the `.kicad_pcb` and
+`.kicad_pro` must share a basename and sit in the same directory - which is how they are
+stored here.
