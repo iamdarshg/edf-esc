@@ -6,7 +6,7 @@ Dual EDF electronic speed controller.
 
 | board | file | status |
 |---|---|---|
-| edf-esc | `boards/edf-esc/hardware/edf-esc.kicad_pcb` | focus (existing path) |
+| edf-esc | `hardware/edf-esc.kicad_pcb` | focus |
 
 Only the board(s) in the table above are current. Every other `*.kicad_pcb` in this
 repository has been moved to [deprecated/](deprecated/) with a note naming what replaced
