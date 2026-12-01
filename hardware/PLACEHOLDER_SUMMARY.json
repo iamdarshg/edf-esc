@@ -1,0 +1,18 @@
+{
+  "board": "edf-esc",
+  "footprints": 99,
+  "pads": 526,
+  "un_netted_pads": 29,
+  "dead_footprints": 0,
+  "dead_refs": [],
+  "partial_refs": [
+    "U12V",
+    "UBEC",
+    "UCA",
+    "UCB",
+    "UCSA",
+    "UCSB",
+    "UGA",
+    "UGB"
+  ]
+}

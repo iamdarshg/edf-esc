@@ -1,0 +1,34 @@
+{
+  "board": "edf-esc",
+  "stem": "edf-esc",
+  "board_file": "edf-esc.kicad_pcb",
+  "board_bytes": 120940,
+  "opens": 222,
+  "violations": 723,
+  "net_violations": 705,
+  "violation_types": {
+    "shorting_items": 160,
+    "tracks_crossing": 18,
+    "clearance": 142,
+    "solder_mask_bridge": 199,
+    "via_dangling": 36,
+    "lib_footprint_issues": 18,
+    "text_height": 36,
+    "silk_over_copper": 42,
+    "silk_overlap": 72
+  },
+  "shorts": 160,
+  "crossings": 18,
+  "copper_finish": "unset",
+  "thickness_mm": 1.6,
+  "vias": 36,
+  "via_nonthrough": 0,
+  "via_spans": [
+    "F.Cu->B.Cu"
+  ],
+  "via_histogram": {
+    "1.2000/0.600": 36
+  },
+  "min_via_drill": 0.6,
+  "drc_json": "drc_edf-esc.json"
+}
