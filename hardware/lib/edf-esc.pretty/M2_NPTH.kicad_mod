@@ -1,0 +1,6 @@
+  (footprint "EDF_ESC:M2_NPTH" (layer "F.Cu") (at 0 0)
+    (fp_text reference "REF**" (at 0 -2.8) (layer "F.SilkS") hide (effects (font (size 1 1) (thickness 0.15))))
+    (fp_text value "M2" (at 0 2.8) (layer "F.Fab") hide (effects (font (size 1 1) (thickness 0.15))))
+    (attr exclude_from_pos_files exclude_from_bom)
+    (pad "" np_thru_hole circle (at 0 0) (size 2.3 2.3) (drill 2.2) (layers "*.Cu" "*.Mask"))
+  )
